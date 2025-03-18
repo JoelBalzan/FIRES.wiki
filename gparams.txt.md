@@ -1,4 +1,4 @@
-# Gaussian Parameters (gparams.txt)
+# Gaussian Parameters
 
 The [gparams.txt](https://github.com/JoelBalzan/FRB_SIM/blob/main/scripts/gparams.txt) file contains the parameters for the Gaussian components used in the FRB simulation. Each row in the file represents a Gaussian component with various properties such as time offset, width, peak amplitude, spectral index, dispersion measure, rotation measure, polarization angle, and polarization fractions.
 
