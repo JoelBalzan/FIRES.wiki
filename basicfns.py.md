@@ -1,4 +1,4 @@
-# Functions for FRB Polarization Analysis (basicfns.py)
+# Functions for FRB Polarization Analysis
 
 The [basicfns.py](https://github.com/JoelBalzan/FRB_SIM/blob/main/scripts/basicfns.py) file contains functions for analyzing the polarization properties of Fast Radio Bursts (FRBs). These functions include estimating the rotation measure (RM), correcting for RM, and estimating time profiles and spectra.
 
@@ -110,39 +110,3 @@ Estimate spectra.
 
 #### Returns:
 - `frb_spectrum`: Object containing spectra.
-
-## Example Usage
-
-Here is an example of how to use the functions in `basicfns.py`:
-
-```python
-import numpy as np
-from basicfns import estimate_rm, rm_correct_dynspec, est_profiles, est_spectra
-
-# Define parameters
-dynspec = np.random.rand(4, 256, 512)  # Example dynamic spectrum
-freq_mhz = np.linspace(1100, 1450, 256)
-time_ms = np.linspace(-10, 10, 512)
-noisespec = np.random.rand(4, 256)  # Example noise spectrum
-left_window_ms = -5
-right_window_ms = 5
-phi_range = 1000
-dphi = 1
-start_chan = 0
-end_chan = 255
-rm0 = 10
-
-# Estimate RM
-rm_results = estimate_rm(dynspec, freq_mhz, time_ms, noisespec, left_window_ms, right_window_ms, phi_range, dphi, start_chan, end_chan)
-print("Estimated RM:", rm_results)
-
-# Correct for RM
-corrected_dynspec = rm_correct_dynspec(dynspec, freq_mhz, rm0)
-
-# Estimate time profiles
-time_profiles = est_profiles(corrected_dynspec, freq_mhz, time_ms, noisespec, start_chan, end_chan)
-print("Time Profiles:", time_profiles)
-
-# Estimate spectra
-spectra = est_spectra(corrected_dynspec, freq_mhz, time_ms, noisespec, left_window_ms, right_window_ms)
-print("Spectra:", spectra)
