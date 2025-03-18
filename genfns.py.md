@@ -1,4 +1,4 @@
-# Functions for Generating Gaussians and Simulating Scattering (genfns.py)
+# Functions for Generating Gaussians and Simulating Scattering
 
 The [genfns.py](https://github.com/JoelBalzan/FRB_SIM/blob/main/scripts/genfns.py) file contains functions for simulating scattering and generating dynamic spectra for Fast Radio Bursts (FRBs). These functions are essential for creating realistic FRB simulations with scattering and polarization effects.
 
