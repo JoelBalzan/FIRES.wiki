@@ -1,4 +1,4 @@
-# Observation Parameters (obsparams.txt)
+# Observation Parameters
 
 The [obsparams.txt](https://github.com/JoelBalzan/FRB_SIM/blob/main/scripts/obsparams.txt) file contains the observation parameters used in the FRB simulation. These parameters define the simulation's frequency and time ranges, resolution, and scattering properties.
 
