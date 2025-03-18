@@ -24,19 +24,32 @@ This project provides a comprehensive framework for simulating and analyzing Fas
 
 1. Clone the repository:
     ```sh
-    git clone https://github.com/yourusername/FRB_SIM.git
+    git clone https://github.com/JoelBalzan/FRB_SIM.git
     cd FRB_SIM
     ```
-
-2. Install the required Python packages:
-    ```sh
-    pip install -r requirements.txt
-    ```
-
 ## Usage
-
-### Generating Simulated FRB Data
 
 To run the simulation, use the following command:
 ```sh
-python [genfrb.py](http://_vscodecontentref_/0) <scattering_time_scale> <frb_identifier>
+python genfrb.py <scattering_time_scale> <frb_identifier>
+```
+e.g.
+```sh
+python scripts/genfrb.py 1.0 FRB_123
+```
+To Analyse the simulated FRB data, use the following command:
+```sh
+python processfrb.py <Name> <mode> <taums> <startms> <stopms> <startchan> <endchan> <rm0>
+```
+Supported Modes:
+ - calcrm: Estimate Rotation Measure (RM).
+ - iquv: Plot IQUV dynamic spectra.
+ - lvpa: Plot L, V, and PA profiles.
+ - dpa: Find PA change.
+
+e.g.
+```sh
+python processfrb.py FRB_123 iquv 1.0 -1.5 2.5 0 0 0.0
+```
+# Acknowledgements
+This project is based on the work by Tehya and Apurba Bera.
