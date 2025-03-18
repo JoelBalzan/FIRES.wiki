@@ -1,4 +1,4 @@
-# Utility Functions (utils.py)
+# Utility Functions
 
 The [utils.py](https://github.com/JoelBalzan/FRB_SIM/blob/main/scripts/utils.py) file contains various utility functions and constants used throughout the FRB Simulation Project. These utilities include parameter loading, universal constants, and named tuples for organizing simulation data.
 
