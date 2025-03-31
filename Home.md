@@ -95,7 +95,7 @@ We welcome contributions to improve the FRB_SIM package! If you'd like to contri
 ## Acknowledgements
 
 Acknowledgements
-This project is based on the work by Tehya and Apurba Bera.
+This project is based on the work by Tehya Conroy and Apurba Bera.
 
 ---
 
