@@ -1,55 +1,120 @@
-# FRB Simulation Project
+# Welcome to the FRB_SIM Wiki
 
-Welcome to the FRB Simulation Project! This project simulates Fast Radio Bursts (FRBs) with scattering and polarization effects. The simulation generates dynamic spectra for Gaussian pulses, applies scattering, and saves the simulated FRB data to disk. Additionally, it provides tools for analyzing the simulated FRB data.
+The **FRB_SIM** project is a Python-based package for simulating Fast Radio Bursts (FRBs) with scattering and polarization effects. This Wiki serves as a comprehensive guide to help you understand, install, and use the package effectively.
+
+---
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Installation](#installation)
-- [Usage](#usage)
-  - [Generating Simulated FRB Data](#generating-simulated-frb-data)
-  - [Analyzing Simulated FRB Data](#analyzing-simulated-frb-data)
-- [Parameters](#parameters)
-  - [Gaussian Parameters](#gaussian-parameters)
-  - [Observation Parameters](#observation-parameters)
-- [Output](#output)
-- [License](#license)
-- [Acknowledgements](#acknowledgements)
+1. **[Introduction](#introduction)**
+2. **[Installation](#installation)**
+3. **[Usage](#usage)**
+4. **[Command-Line Options](#command-line-options)**
+5. **[Examples](#examples)**
+6. **[Project Structure](#project-structure)**
+7. **[Contributing](#contributing)**
+8. **[Acknowledgements](#acknowledgements)**
 
-## Overview
+---
 
-This project provides a comprehensive framework for simulating and analyzing Fast Radio Bursts (FRBs). It includes scripts for generating simulated FRB data, applying scattering effects, and analyzing the resulting data.
+## Introduction
+
+**FRB_SIM** is designed to simulate FRBs with customizable parameters such as scattering timescales, frequency ranges, and time ranges. The package also provides tools for visualizing FRB properties through various plots.
+
+Key features include:
+- Simulating FRBs with Gaussian pulses and scattering effects.
+- Saving simulated data to disk or returning it directly.
+- Generating plots for Stokes parameters, polarization angles, and rotation measures.
+- Zooming into specific time or frequency ranges for detailed analysis.
+
+---
 
 ## Installation
+
+To install the package, follow these steps:
 
 1. Clone the repository:
     ```sh
     git clone https://github.com/JoelBalzan/FRB_SIM.git
     cd FRB_SIM
     ```
+
+2. Install the required dependencies:
+    ```sh
+    pip install -r requirements.txt
+    ```
+
+3. Install the package in editable mode:
+    ```sh
+    pip install -e .
+    ```
+
+---
+
 ## Usage
 
-To run the simulation, use the following command:
-```sh
-python genfrb.py <scattering_time_scale> <frb_identifier>
-```
-e.g.
-```sh
-python genfrb.py 1.0 FRB_123
-```
-To Analyse the simulated FRB data, use the following command:
-```sh
-python processfrb.py <Name> <mode> <taums> <startms> <stopms> <startchan> <endchan> <rm0>
-```
-Supported Modes:
- - calcrm: Estimate Rotation Measure (RM).
- - iquv: Plot IQUV dynamic spectra.
- - lvpa: Plot L, V, and PA profiles.
- - dpa: Find PA change.
+The `frb-sim` command-line tool provides several options to customize the simulation of FRBs. Below is a summary of the available flags and their descriptions.
 
-e.g.
+---
+
+## Command-Line Options
+
+| Flag                          | Type       | Default Value          | Description                                                                 |
+|-------------------------------|------------|------------------------|-----------------------------------------------------------------------------|
+| `-t`, `--scattering_timescale_ms` | `float`    | **Required**           | Scattering time scale in milliseconds.                                      |
+| `-f`, `--frb_identifier`          | `str`      | `FRB`                  | Identifier for the simulated FRB.                                           |
+| `-d`, `--output-dir`              | `str`      | `simfrbs/`             | Directory to save the simulated FRB data.                                   |
+| `-o`, `--obs_params`              | `str`      | `utils/obsparams.txt`  | Path to the observation parameters file.                                    |
+| `-g`, `--gauss_params`            | `str`      | `utils/gparams.txt`    | Path to the Gaussian parameters file.                                       |
+| `--no-write`                      | `flag`     | `False`                | If set, the simulation will not be saved to disk and will return the data instead. |
+| `--plot`                          | `str`      | `all`                  | Generate plots. Pass `all` for all plots or specify a plot name (`iquv`, `lvpa`, `dpa`, `rm`). |
+| `--tz`                            | `float` x2 | `[0, 0]`               | Time zoom range for plots. Provide two values: start time and end time (ms).|
+| `--fz`                            | `float` x2 | `[0, 0]`               | Frequency zoom range for plots. Provide two values: start frequency and end frequency (MHz). |
+| `--rm`                            | `int`      | `-1`                   | Gaussian component to use for RM correction. Default is `-1` (last component). |
+
+---
+
+## Examples
+
+### Basic Simulation
+Simulate an FRB with a scattering timescale of 0.5 ms:
 ```sh
-python processfrb.py FRB_123 iquv 1.0 -1.5 2.5 0 0 0.0
+frb-sim -t 0.5
 ```
-# Acknowledgements
-This project is based on the work by Tehya and Apurba Bera.
+---
+
+## Project Structure
+
+FRB_SIM/
+├── src/
+│   ├── frb_sim/
+│   │   ├── main.py                # Entry point for the simulation
+│   │   ├── functions/
+│   │   │   ├── genfrb.py          # FRB generation logic
+│   │   │   ├── processfrb.py      # Plotting and processing logic
+│   │   └── utils/
+│   │       ├── obsparams.txt      # Observation parameters
+│   │       ├── gparams.txt        # Gaussian parameters
+├── [requirements.txt](http://_vscodecontentref_/0)               # Python dependencies
+└── [README.md](http://_vscodecontentref_/1)                      # Documentation
+
+---
+
+## Contributing
+
+We welcome contributions to improve the FRB_SIM package! If you'd like to contribute:
+
+1. Fork the repository.
+2. Create a new branch for your feature or bug fix.
+3. Submit a pull request with a detailed description of your changes.
+
+---
+
+## Acknowledgements
+
+Acknowledgements
+This project is based on the work by Tehya and Apurba Bera &mdash special thanks to all contributors for their efforts in improving the package.
+
+---
+
+
