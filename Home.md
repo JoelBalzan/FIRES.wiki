@@ -11,9 +11,8 @@ The **FRB_SIM** project is a Python-based package for simulating Fast Radio Burs
 3. **[Usage](#usage)**
 4. **[Command-Line Options](#command-line-options)**
 5. **[Examples](#examples)**
-6. **[Project Structure](#project-structure)**
-7. **[Contributing](#contributing)**
-8. **[Acknowledgements](#acknowledgements)**
+6. **[Contributing](#contributing)**
+7. **[Acknowledgements](#acknowledgements)**
 
 ---
 
@@ -83,23 +82,6 @@ frb-sim -t 0.5
 ```
 ---
 
-## Project Structure
-
-FRB_SIM/
-├── src/
-│   ├── frb_sim/
-│   │   ├── main.py                # Entry point for the simulation
-│   │   ├── functions/
-│   │   │   ├── genfrb.py          # FRB generation logic
-│   │   │   ├── processfrb.py      # Plotting and processing logic
-│   │   └── utils/
-│   │       ├── obsparams.txt      # Observation parameters
-│   │       ├── gparams.txt        # Gaussian parameters
-├── [requirements.txt](http://_vscodecontentref_/0)               # Python dependencies
-└── [README.md](http://_vscodecontentref_/1)                      # Documentation
-
----
-
 ## Contributing
 
 We welcome contributions to improve the FRB_SIM package! If you'd like to contribute:
@@ -113,7 +95,7 @@ We welcome contributions to improve the FRB_SIM package! If you'd like to contri
 ## Acknowledgements
 
 Acknowledgements
-This project is based on the work by Tehya and Apurba Bera &mdash special thanks to all contributors for their efforts in improving the package.
+This project is based on the work by Tehya and Apurba Bera &#151 special thanks to all contributors for their efforts in improving the package.
 
 ---
 
