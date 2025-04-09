@@ -1,59 +1,118 @@
-# Plotting Functions (plotfns.py)
+# `plotfns.py` Wiki Page
 
-The [plotfns.py](https://github.com/JoelBalzan/FRB_SIM/blob/main/scripts/plotfns.py) file contains various plotting functions used to visualize the results of the FRB simulation (from [genfrb.py](https://github.com/JoelBalzan/FRB_SIM/blob/main/scripts/genfrb.py)). These functions generate plots for Stokes parameters, dynamic spectra, polarization angles, and more.
+The `plotfns.py` module contains functions for visualizing the results of Fast Radio Burst (FRB) simulations. These functions generate plots for dynamic spectra, Stokes parameters, polarization angle (PA), and other properties. The module supports saving plots to disk and displaying them interactively.
 
-## Function List
+---
 
-- `plot_stokes(plotdir, dspec4, iquvt, fmhzarr, tmsarr, xlim, fsize)`: Plot Stokes IQUV profiles and dynamic spectra.
-- `plot_ilv_pa_ds(plotdir, noistks, dspec4, frbdat, fmhzarr, tmsarr, xlim, fsize)`: Plot ILV and PA profiles, and I dynamic spectrum.
-- `plot_dpa(plotdir, noistks, frbdat, tmsarr, fsize, ntp)`: Plot PA profile and dPA/dt.
+## Table of Contents
 
-## Functions
+1. [Overview](#overview)
+2. [Key Functions](#key-functions)
+   - [plot_stokes](#plot_stokes)
+   - [plot_dpa](#plot_dpa)
+   - [plot_ilv_pa_ds](#plot_ilv_pa_ds)
+   - [plot_pa_rms_vs_scatter](#plot_pa_rms_vs_scatter)
+3. [Features](#features)
+
+---
+
+## Overview
+
+The `plotfns.py` module provides tools for visualizing FRB simulation data, including:
+- **Dynamic Spectra**:
+  - Visualize Stokes parameters (`IQUV`) as a function of time and frequency.
+- **Polarization Analysis**:
+  - Plot polarization angle (PA) and its rate of change (`dPA/dt`).
+  - Visualize the RMS of PA as a function of scattering timescale.
+- **Customizable Plots**:
+  - Control figure size, save plots to disk, and toggle interactive display.
+
+---
+
+## Key Functions
 
 ### `plot_stokes`
 
-Plot Stokes IQUV profiles and dynamic spectra.
+Plots the Stokes parameters (`IQUV`) as time series and dynamic spectra.
 
-#### Inputs:
-- `plotdir`: Directory to save the plot.
-- `dspec4`: Dynamic spectrum array.
-- `iquvt`: IQUV time series array.
+**Inputs**:
+- `fname`: Filename for saving the plot.
+- `outdir`: Output directory for saving the plot.
+- `dspec4`: Dynamic spectrum array for `IQUV`.
+- `iquvt`: Time series array for `IQUV`.
 - `fmhzarr`: Frequency array in MHz.
-- `tmsarr`: Time array in ms.
+- `tmsarr`: Time array in milliseconds.
 - `xlim`: X-axis limits for the plot.
-- `fsize`: Figure size.
+- `save`: Boolean indicating whether to save the plot.
+- `figsize`: Tuple specifying the figure size (width, height).
+- `show_plots`: Boolean indicating whether to display the plot interactively.
 
-#### Description:
-This function generates a plot of the Stokes IQUV profiles and dynamic spectra. It includes subplots for each Stokes parameter (I, Q, U, V) and displays the normalized flux density over time.
-
-### `plot_ilv_pa_ds`
-
-Plot ILV and PA profiles, and I dynamic spectrum.
-
-#### Inputs:
-- `plotdir`: Directory to save the plot.
-- `noistks`: Noise levels for each Stokes parameter.
-- `dspec4`: Dynamic spectrum array.
-- `frbdat`: FRB data object.
-- `fmhzarr`: Frequency array in MHz.
-- `tmsarr`: Time array in ms.
-- `xlim`: X-axis limits for the plot.
-- `fsize`: Figure size.
-
-#### Description:
-This function generates a plot of the ILV and PA profiles, as well as the I dynamic spectrum. It includes subplots for the normalized flux density, dynamic spectrum, and polarization angle over time.
+---
 
 ### `plot_dpa`
 
-Plot PA profile and dPA/dt.
+Plots the polarization angle (PA) and its rate of change (`dPA/dt`).
 
-#### Inputs:
-- `plotdir`: Directory to save the plot.
+**Inputs**:
+- `fname`: Filename for saving the plot.
+- `outdir`: Output directory for saving the plot.
 - `noistks`: Noise levels for each Stokes parameter.
-- `frbdat`: FRB data object.
-- `tmsarr`: Time array in ms.
-- `fsize`: Figure size.
+- `frbdat`: FRB data object containing PA and `dPA/dt`.
+- `tmsarr`: Time array in milliseconds.
 - `ntp`: Number of points for slope calculation.
+- `save`: Boolean indicating whether to save the plot.
+- `figsize`: Tuple specifying the figure size (width, height).
+- `show_plots`: Boolean indicating whether to display the plot interactively.
 
-#### Description:
-This function generates a plot of the polarization angle (PA) profile and the rate of change of PA (dPA/dt). It calculates the slope of the PA profile using a specified number of points and displays the results.
+---
+
+### `plot_ilv_pa_ds`
+
+Plots the Stokes parameters (`I`, `L`, `V`), dynamic spectrum, and polarization angle.
+
+**Inputs**:
+- `sc_dspec`: Dynamic spectrum data.
+- `freq_mhz`: Frequency array in MHz.
+- `time_ms`: Time array in milliseconds.
+- `save`: Boolean indicating whether to save the plot.
+- `fname`: Filename for saving the plot.
+- `outdir`: Output directory for saving the plot.
+- `tsdata`: Time series data object.
+- `noistks`: Noise levels for each Stokes parameter.
+- `figsize`: Tuple specifying the figure size (width, height).
+- `scatter`: Scattering mode identifier.
+- `show_plots`: Boolean indicating whether to display the plot interactively.
+
+---
+
+### `plot_pa_rms_vs_scatter`
+
+Plots the RMS of the polarization angle (PA) and its error bars as a function of scattering timescale.
+
+**Inputs**:
+- `scatter_timescales`: Array of scattering timescales.
+- `pa_rms`: Array of PA RMS values.
+- `dpa_rms`: Array of errors associated with the PA RMS values.
+- `save`: Boolean indicating whether to save the plot.
+- `fname`: Filename for saving the plot.
+- `outdir`: Output directory for saving the plot.
+- `figsize`: Tuple specifying the figure size (width, height).
+- `show_plots`: Boolean indicating whether to display the plot interactively.
+
+---
+
+## Features
+
+### Key Features of the Module:
+1. **Dynamic Spectra Visualization**:
+   - Plot Stokes parameters (`IQUV`) as time series and 2D spectra.
+   - Highlight polarization properties such as linear (`L`) and circular (`V`) polarization.
+
+2. **Polarization Analysis**:
+   - Plot polarization angle (PA) and its rate of change (`dPA/dt`).
+   - Visualize the RMS of PA as a function of scattering timescale.
+
+3. **Customizable Output**:
+   - Save plots to disk in high-resolution PDF format.
+   - Control figure size and toggle interactive display with `show_plots`.
+---
