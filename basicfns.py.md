@@ -1,112 +1,153 @@
-# Functions for FRB Polarization Analysis
+# `basicfns.py` Wiki Page
 
-The [basicfns.py](https://github.com/JoelBalzan/FRB_SIM/blob/main/scripts/basicfns.py) file contains functions for analyzing the polarization properties of Fast Radio Bursts (FRBs). These functions include estimating the rotation measure (RM), correcting for RM, and estimating time profiles and spectra.
+The `basicfns.py` module contains core functions for processing and analyzing Fast Radio Burst (FRB) data. These functions handle tasks such as scattering, polarization analysis, rotation measure (RM) synthesis, noise estimation, and dynamic spectrum processing.
 
-## Function List
+---
 
-- `pol_angle_diff(angle, ref_angle)`: Calculate the difference between two angles, taking care of wrapping around.
-- `rm_synth(freq_ghz, iquv, diquv)`: Determine RM using RM synthesis with RMtool.
-- `estimate_noise(dynspec, time_ms, left_window_ms, right_window_ms)`: Estimate noise spectra for IQUV.
-- `estimate_rm(dynspec, freq_mhz, time_ms, noisespec, left_window_ms, right_window_ms, phi_range, dphi, start_chan, end_chan)`: Estimate rotation measure.
-- `rm_correct_dynspec(dynspec, freq_mhz, rm0)`: Generate RM corrected dynamic spectrum.
-- `est_profiles(dynspec, freq_mhz, time_ms, noisespec, start_chan, end_chan)`: Estimate time profiles.
-- `est_spectra(dynspec, freq_mhz, time_ms, noisespec, left_window_ms, right_window_ms)`: Estimate spectra.
+## Table of Contents
 
-## Functions
+1. [Overview](#overview)
+2. [Key Functions](#key-functions)
+   - [Scattering Functions](#scattering-functions)
+   - [Dynamic Spectrum Processing](#dynamic-spectrum-processing)
+   - [Rotation Measure (RM) Analysis](#rotation-measure-rm-analysis)
+   - [Noise Estimation](#noise-estimation)
+   - [Stokes Parameter Calculations](#stokes-parameter-calculations)
+3. [Usage Examples](#usage-examples)
+4. [Dependencies](#dependencies)
 
-### `pol_angle_diff`
+---
 
-Calculate the difference between two angles, taking care of wrapping around.
+## Overview
 
-#### Inputs:
-- `angle`: Array of angles in degrees.
-- `ref_angle`: Reference angle in degrees.
+This module provides the following capabilities:
+- Simulating scattering effects on Stokes parameters.
+- Correcting dynamic spectra for Faraday rotation.
+- Estimating noise and extracting time profiles from dynamic spectra.
+- Performing RM synthesis and RM cleaning using external tools.
+- Calculating polarization properties such as angles and fractional polarizations.
 
-#### Returns:
-- `dpang`: Difference between angles in degrees.
+---
 
-### `rm_synth`
+## Key Functions
 
-Determine RM using RM synthesis with RMtool.
+### Scattering Functions
 
-#### Inputs:
-- `freq_ghz`: Frequencies in GHz.
-- `iquv`: I Q U V spectrum.
-- `diquv`: I Q U V noise spectrum.
+#### `scatter_stokes`
+Applies scattering to all Stokes parameters (`IQUV`) using a causal exponential impulse response function (IRF).
 
-#### Returns:
+**Inputs**:
+- `dspec`: Dynamic spectrum array (`IQUV`).
+- `freq_mhz`: Frequency array in MHz.
+- `time_ms`: Time array in milliseconds.
+- `tau_ms`: Reference scattering timescale at `ref_freq_mhz`.
+- `sc_idx`: Scattering index (e.g., -4).
+- `ref_freq_mhz`: Reference frequency in MHz.
+
+**Returns**:
+- `sc_dspec`: Scattered dynamic spectrum.
+
+---
+
+#### `scatter_stokes_chan`
+Applies scattering to a single Stokes parameter (`I`) using a causal exponential IRF with padding to prevent boundary artifacts.
+
+**Inputs**:
+- `stokes_I`: 1D array of Stokes I values.
+- `freq_mhz`: Channel frequency in MHz.
+- `time_ms`: Time array in milliseconds.
+- `tau_ms`: Reference scattering timescale at `ref_freq_mhz`.
+- `sc_idx`: Scattering index.
+- `ref_freq_mhz`: Reference frequency in MHz.
+
+**Returns**:
+- `sc_stokes_I`: Scattered Stokes I.
+- `tau_cms`: Scattering timescale at `freq_mhz`.
+
+---
+
+### Dynamic Spectrum Processing
+
+#### `process_dynspec`
+Processes the dynamic spectrum by applying RM correction, estimating noise, and extracting time profiles.
+
+**Inputs**:
+- `dynspec`: Dynamic spectrum array.
+- `frequency_mhz_array`: Frequency array in MHz.
+- `time_ms_array`: Time array in milliseconds.
+- `startms`: Start time for processing in milliseconds.
+- `stopms`: Stop time for processing in milliseconds.
+- `startchan`: Starting channel index.
+- `endchan`: Ending channel index.
+- `rm`: Rotation measure array.
+
+**Returns**:
+- `tsdata`: Time profiles.
+- `corrdspec`: RM-corrected dynamic spectrum.
+- `noisespec`: Noise spectrum.
+
+---
+
+### Rotation Measure (RM) Analysis
+
+#### `rm_synth`
+Performs RM synthesis using the RMtools library.
+
+**Inputs**:
+- `freq_ghz`: Frequency array in GHz.
+- `iquv`: Stokes parameters (`IQUV`).
+- `diquv`: Noise in Stokes parameters.
+- `outdir`: Output directory for saving results.
+- `save`: Boolean flag to save results.
+
+**Returns**:
 - `res`: List containing RM, RM error, polarization angle, and polarization angle error.
 
-### `estimate_noise`
+---
 
-Estimate noise spectra for IQUV.
+#### `rm_correct_dynspec`
+Applies RM correction to the dynamic spectrum.
 
-#### Inputs:
-- `dynspec`: Dynamic spectrum array.
-- `time_ms`: Time array in ms.
-- `left_window_ms`: Left window in ms for noise estimation.
-- `right_window_ms`: Right window in ms for noise estimation.
-
-#### Returns:
-- `noisespec`: Noise spectrum.
-
-### `estimate_rm`
-
-Estimate rotation measure.
-
-#### Inputs:
-- `dynspec`: Dynamic spectrum array.
-- `freq_mhz`: Frequency array in MHz.
-- `time_ms`: Time array in ms.
-- `noisespec`: Noise spectrum.
-- `left_window_ms`: Left window in ms for RM estimation.
-- `right_window_ms`: Right window in ms for RM estimation.
-- `phi_range`: Range of RM values to search.
-- `dphi`: Step size for RM search.
-- `start_chan`: Starting channel index.
-- `end_chan`: Ending channel index.
-
-#### Returns:
-- `res_rmtool`: List containing RM, RM error, polarization angle, and polarization angle error.
-
-### `rm_correct_dynspec`
-
-Generate RM corrected dynamic spectrum.
-
-#### Inputs:
+**Inputs**:
 - `dynspec`: Dynamic spectrum array.
 - `freq_mhz`: Frequency array in MHz.
 - `rm0`: Rotation measure to correct for.
 
-#### Returns:
-- `new_dynspec`: RM corrected dynamic spectrum.
+**Returns**:
+- `new_dynspec`: RM-corrected dynamic spectrum.
 
-### `est_profiles`
+---
 
-Estimate time profiles.
+### Noise Estimation
 
-#### Inputs:
+#### `estimate_noise`
+Estimates the noise spectrum for `IQUV` parameters.
+
+**Inputs**:
 - `dynspec`: Dynamic spectrum array.
-- `freq_mhz`: Frequency array in MHz.
-- `time_ms`: Time array in ms.
+- `time_ms`: Time array in milliseconds.
+- `left_window_ms`: Left window for noise estimation in milliseconds.
+- `right_window_ms`: Right window for noise estimation in milliseconds.
+
+**Returns**:
 - `noisespec`: Noise spectrum.
-- `start_chan`: Starting channel index.
-- `end_chan`: Ending channel index.
 
-#### Returns:
-- `frb_time_series`: Object containing time profiles.
+---
 
-### `est_spectra`
+### Stokes Parameter Calculations
 
-Estimate spectra.
+#### `calculate_stokes`
+Calculates Stokes parameters (`Q`, `U`, `V`) based on input parameters.
 
-#### Inputs:
-- `dynspec`: Dynamic spectrum array.
-- `freq_mhz`: Frequency array in MHz.
-- `time_ms`: Time array in ms.
-- `noisespec`: Noise spectrum.
-- `left_window_ms`: Left window in ms for spectra estimation.
-- `right_window_ms`: Right window in ms for spectra estimation.
+**Inputs**:
+- `temp_dynspec`: Dynamic spectrum array.
+- `lin_pol_frac`: Linear polarization fraction.
+- `circ_pol_frac`: Circular polarization fraction.
+- `faraday_rot_angle`: Faraday rotation angle.
 
-#### Returns:
-- `frb_spectrum`: Object containing spectra.
+**Returns**:
+- `stokes_q`: Stokes Q.
+- `stokes_u`: Stokes U.
+- `stokes_v`: Stokes V.
+
+---
