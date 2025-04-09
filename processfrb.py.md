@@ -1,4 +1,4 @@
-# `processfrb.py` Wiki Page
+# `processfrb.py` 
 
 The `processfrb.py` module is responsible for handling the processing and visualization of Fast Radio Burst (FRB) data. It integrates dynamic spectrum processing, polarization analysis, and plotting functionalities to provide insights into the simulated FRB data.
 
