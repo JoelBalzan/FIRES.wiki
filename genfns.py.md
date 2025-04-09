@@ -1,4 +1,4 @@
-# `genfns.py` Wiki Page
+# `genfns.py`
 
 The `genfns.py` module contains functions for generating and simulating dynamic spectra for Fast Radio Bursts (FRBs). These functions handle tasks such as Gaussian pulse generation, scattering, dispersion, Faraday rotation, and noise addition. The module supports both single Gaussian and sub-Gaussian pulse distributions.
 
