@@ -1,4 +1,4 @@
-# `gparams.txt` Wiki Page
+# `gparams.txt`
 
 The `gparams.txt` file defines the parameters for Gaussian components used in the simulation of Fast Radio Bursts (FRBs). Each row in the file represents a Gaussian component with specific properties such as time offset, width, peak amplitude, dispersion measure (DM), rotation measure (RM), and polarization fractions. This file is essential for configuring the characteristics of the simulated FRBs.
 
