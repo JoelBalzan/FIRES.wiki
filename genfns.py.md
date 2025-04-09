@@ -1,51 +1,103 @@
-# Functions for Generating Gaussians and Simulating Scattering
+# `genfns.py` Wiki Page
 
-The [genfns.py](https://github.com/JoelBalzan/FRB_SIM/blob/main/scripts/genfns.py) file contains functions for simulating scattering and generating dynamic spectra for Fast Radio Bursts (FRBs). These functions are essential for creating realistic FRB simulations with scattering and polarization effects.
+The `genfns.py` module contains functions for generating and simulating dynamic spectra for Fast Radio Bursts (FRBs). These functions handle tasks such as Gaussian pulse generation, scattering, dispersion, Faraday rotation, and noise addition. The module supports both single Gaussian and sub-Gaussian pulse distributions.
 
-## Function List
+---
 
-- `gauss_dynspec(freq_mhz, time_ms, chan_width_mhz, time_res_ms, spec_idx, peak_amp, width_ms, loc_ms, dm, pol_angle, lin_pol_frac, circ_pol_frac, delta_pol_angle, rm, time_per_bin_ms)`: Generate dynamic spectrum for Gaussian pulses.
-- `scatter_dynspec(dspec, freq_mhz, time_ms, chan_width_mhz, time_res_ms, tau_ms, sc_idx, rm=0.0)`: Scatter a given dynamic spectrum.
+## Table of Contents
 
-## Functions
+1. [Overview](#overview)
+2. [Key Functions](#key-functions)
+   - [Gaussian Dynamic Spectrum](#gaussian-dynamic-spectrum)
+   - [Sub-Gaussian Dynamic Spectrum](#sub-gaussian-dynamic-spectrum)
+3. [Features](#features)
+4. [Usage Examples](#usage-examples)
+5. [Dependencies](#dependencies)
 
-### `gauss_dynspec`
+---
 
-Generate dynamic spectrum for Gaussian pulses.
+## Overview
 
-#### Inputs:
+The `genfns.py` module provides tools to simulate FRB dynamic spectra with customizable parameters such as:
+- Frequency and time resolution.
+- Dispersion measure (DM) and scattering effects.
+- Polarization properties (linear and circular polarization fractions).
+- Noise addition and Faraday rotation.
+
+The module supports generating dynamic spectra for both single Gaussian pulses and sub-Gaussian distributions, allowing for detailed modeling of FRB signals.
+
+---
+
+## Key Functions
+
+### Gaussian Dynamic Spectrum
+
+#### `gauss_dynspec`
+Generates a dynamic spectrum for Gaussian pulses.
+
+**Inputs**:
 - `freq_mhz`: Frequency array in MHz.
-- `time_ms`: Time array in ms.
+- `time_ms`: Time array in milliseconds.
 - `chan_width_mhz`: Frequency resolution in MHz.
-- `time_res_ms`: Time resolution in ms.
+- `time_res_ms`: Time resolution in milliseconds.
 - `spec_idx`: Spectral index array.
 - `peak_amp`: Peak amplitude array.
-- `width_ms`: Width of the Gaussian pulse in ms.
-- `loc_ms`: Location of the Gaussian pulse in ms.
+- `width_ms`: Width of the Gaussian pulse in milliseconds.
+- `loc_ms`: Location of the Gaussian pulse in milliseconds.
 - `dm`: Dispersion measure in pc/cm³.
 - `pol_angle`: Polarization angle array.
 - `lin_pol_frac`: Linear polarization fraction array.
 - `circ_pol_frac`: Circular polarization fraction array.
 - `delta_pol_angle`: Change in polarization angle with time.
 - `rm`: Rotation measure array.
-- `time_per_bin_ms`: Time per bin in ms.
-
-#### Description:
-This function generates a dynamic spectrum for Gaussian pulses. It calculates the normalized amplitude for each frequency, applies Faraday rotation, and adds the Gaussian pulse to the dynamic spectrum. The function also calculates the dispersion delay and applies it to the dynamic spectrum.
-
-### `scatter_dynspec`
-
-Scatter a given dynamic spectrum.
-
-#### Inputs:
-- `dspec`: Dynamic spectrum array.
-- `freq_mhz`: Frequency array in MHz.
-- `time_ms`: Time array in ms.
-- `chan_width_mhz`: Frequency resolution in MHz.
-- `time_res_ms`: Time resolution in ms.
-- `tau_ms`: Scattering time scale in ms.
+- `seed`: Random seed for reproducibility.
+- `noise`: Noise level (scale factor).
+- `scatter`: Boolean flag to enable scattering.
+- `tau_ms`: Reference scattering timescale in milliseconds.
 - `sc_idx`: Scattering index.
-- `rm`: Rotation measure to correct for (default is 0.0).
+- `ref_freq_mhz`: Reference frequency in MHz.
 
-#### Description:
-This function scatters a given dynamic spectrum. It calculates the scattering time scale for each frequency, applies the impulse response function, and convolves the dynamic spectrum with the impulse response function. The function also adds noise to the scattered dynamic spectrum and calculates the linear polarization intensity. It then estimates the noise spectra, corrects for the given RM, and estimates the time profiles. Finally, it plots the polarization angle and the mean across all frequency channels.
+**Returns**:
+- `dynspec`: Dynamic spectrum array for all Stokes parameters (`IQUV`).
+
+---
+
+### Sub-Gaussian Dynamic Spectrum
+
+#### `sub_gauss_dynspec`
+Generates a dynamic spectrum for multiple main Gaussians, each with a distribution of sub-Gaussians.
+
+**Inputs**:
+- Same as `gauss_dynspec`, with additional parameters:
+  - `num_sub_gauss`: Number of sub-Gaussians for each main Gaussian.
+  - `width_range`: Range of sub-Gaussian widths as a percentage of the main Gaussian width.
+
+**Returns**:
+- `dynspec`: Dynamic spectrum array for all Stokes parameters (`IQUV`).
+
+---
+
+## Features
+
+### Key Features of the Module:
+1. **Dispersion**:
+   - Simulates dispersion delays based on the dispersion measure (DM).
+   - Uses the formula:  
+     \[
+     \text{Delay (ms)} = 4.15 \cdot \text{DM} \cdot \left( \frac{1}{\text{freq}^2} - \frac{1}{\text{ref\_freq}^2} \right)
+     \]
+
+2. **Scattering**:
+   - Applies scattering effects using the `scatter_stokes_chan` function.
+   - Scattering timescales are frequency-dependent and follow a power-law relationship.
+
+3. **Faraday Rotation**:
+   - Applies Faraday rotation to polarization angles based on the rotation measure (RM).
+
+4. **Noise Addition**:
+   - Adds Gaussian noise to Stokes I before calculating Stokes Q, U, and V.
+
+5. **Polarization**:
+   - Calculates Stokes Q, U, and V based on linear and circular polarization fractions.
+
+---
