@@ -1,28 +1,35 @@
-# Observation Parameters
+# `obsparams.txt` Wiki Page
 
-The [obsparams.txt](https://github.com/JoelBalzan/FRB_SIM/blob/main/scripts/obsparams.txt) file contains the observation parameters used in the FRB simulation. These parameters define the simulation's frequency and time ranges, resolution, and scattering properties.
+The `obsparams.txt` file defines the observation parameters for the simulation of Fast Radio Bursts (FRBs). These parameters specify the frequency and time ranges, resolution, and scattering properties used in the simulation. This file is essential for configuring the observational setup of the simulated FRBs.
+
+---
 
 ## File Structure
 
-- The first row is a header that describes the columns.
-- Each subsequent row represents a specific observation parameter.
+### Overview
+- The file contains key-value pairs, where each parameter is defined on a separate line.
+- Comments (lines starting with `#`) provide explanations for each parameter.
 
-## Parameters
+---
 
-The parameters in the `obsparams.txt` file are as follows:
+### Parameters Description
 
-1. **f0**: Starting frequency in MHz.
-2. **f1**: Ending frequency in MHz.
-3. **f_res**: Frequency resolution in MHz.
-4. **t0**: Starting time in milliseconds.
-5. **t1**: Ending time in milliseconds.
-6. **t_res**: Time resolution in milliseconds.
-7. **scattering_index**: Scattering index.
-8. **reference_freq**: Reference frequency for scattering in MHz.
+| **Parameter**         | **Description**                                                                 |
+|------------------------|---------------------------------------------------------------------------------|
+| `f0`                  | Starting frequency of the observation in MHz.                                   |
+| `f1`                  | Ending frequency of the observation in MHz.                                     |
+| `f_res`               | Frequency resolution in MHz (channel width).                                    |
+| `t0`                  | Starting time of the observation in milliseconds.                              |
+| `t1`                  | Ending time of the observation in milliseconds.                                |
+| `t_res`               | Time resolution in milliseconds.                                               |
+| `scattering_index`    | Scattering index (e.g., -4 for typical FRB scattering).                        |
+| `reference_freq`      | Reference frequency in MHz for scattering calculations.                        |
 
-## Example
+---
 
-Here is an example of the `obsparams.txt` file:
+## Example File
+
+Below is an example of a typical `obsparams.txt` file:
 
 ```plaintext
 # Observation Parameters
@@ -34,14 +41,15 @@ Here is an example of the `obsparams.txt` file:
 # t1: Ending time in milliseconds
 # t_res: Time resolution in milliseconds
 # scattering_index: Scattering index
-# reference_freq: reference frequency for scattering in MHz
+# reference_freq: Reference frequency in MHz
 
 f0=1100
 f1=1450
 f_res=2
-t0=-10
-t1=10
-t_res=0.1
+t0=-2
+t1=0.8
+t_res=0.001
 
 scattering_index=-4
 reference_freq=1000
+```
