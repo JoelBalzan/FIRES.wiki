@@ -71,6 +71,7 @@ The `frb-sim` command-line tool allows you to customize and run FRB simulations.
 Simulate an FRB with a scattering timescale of 0.5 ms:
 ```bash
 frb-sim -t 0.5 --mode gauss --noise 2
+```
 
 ## Contributing
 
