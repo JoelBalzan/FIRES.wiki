@@ -1,4 +1,4 @@
-# `plotfns.py` Wiki Page
+# `plotfns.py`
 
 The `plotfns.py` module contains functions for visualizing the results of Fast Radio Burst (FRB) simulations. These functions generate plots for dynamic spectra, Stokes parameters, polarization angle (PA), and other properties. The module supports saving plots to disk and displaying them interactively.
 
