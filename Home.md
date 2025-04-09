@@ -1,6 +1,6 @@
-# FRB_SIM Wiki
+# FIRES: The Fast, Intense Radio Emission Simulator
 
-Welcome to the **FRB_SIM** Wiki! This documentation serves as a guide to help you understand, install, and use the FRB_SIM package for simulating Fast Radio Bursts (FRBs) with scattering and polarization effects.
+Welcome to the **FIRES** Wiki! This documentation serves as a guide to help you understand, install, and use the FIRES package for simulating Fast Radio Bursts (FRBs) with scattering and polarization effects.
 
 ---
 
@@ -23,7 +23,7 @@ Welcome to the **FRB_SIM** Wiki! This documentation serves as a guide to help yo
 
 1. Clone the repository:
     ```bash
-    git clone https://github.com/JoelBalzan/FRB_SIM.git
+    git clone https://github.com/JoelBalzan/FIRES.git
     cd FRB_SIM
     ```
 
