@@ -1,4 +1,4 @@
-# `basicfns.py` Wiki Page
+# `basicfns.py`
 
 The `basicfns.py` module contains core functions for processing and analyzing Fast Radio Burst (FRB) data. These functions handle tasks such as scattering, polarization analysis, rotation measure (RM) synthesis, noise estimation, and dynamic spectrum processing.
 
