@@ -1,4 +1,4 @@
-# `genfrb.py` Wiki Page
+# `genfrb.py` 
 
 The `genfrb.py` module is the core of the FRB_SIM package, responsible for generating simulated Fast Radio Bursts (FRBs) with customizable properties. It supports scattering, dispersion, polarization, and noise effects, and can output dynamic spectra or polarization angle RMS (PA RMS) values.
 
