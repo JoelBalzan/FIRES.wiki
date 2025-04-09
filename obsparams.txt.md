@@ -1,4 +1,4 @@
-# `obsparams.txt` Wiki Page
+# `obsparams.txt` 
 
 The `obsparams.txt` file defines the observation parameters for the simulation of Fast Radio Bursts (FRBs). These parameters specify the frequency and time ranges, resolution, and scattering properties used in the simulation. This file is essential for configuring the observational setup of the simulated FRBs.
 
