@@ -12,8 +12,6 @@ The `genfrb.py` module is the core of the FRB_SIM package, responsible for gener
    - [process_dynspec_with_pa_rms](#process_dynspec_with_pa_rms)
    - [generate_dynspec](#generate_dynspec)
 3. [Features](#features)
-4. [Usage Examples](#usage-examples)
-5. [Dependencies](#dependencies)
 
 ---
 
